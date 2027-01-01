@@ -1,0 +1,27 @@
+name: Server Health Cheack
+
+
+on:
+  push:
+    branches:
+      -main   
+
+job:
+  test:
+  runs-on: ubuntu-latest       
+
+
+steps:
+  -name: who are you
+  run: whoami   
+
+
+  -name: DISK
+  run: df -h 
+
+
+  -name: RAM
+  run: free- h
+
+  -name: Update & Upgrade system
+  run: sudo apt update && sudo apt upgrade
