@@ -1,0 +1,33 @@
+name: Server Health Check
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  system-info:
+    name: My Info
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Who are you
+        run: whoami
+
+      - name: Disk
+        run: df -h
+
+      - name: Operating System
+        run: cat /etc/os-release | grep "PRETTY_NAME"
+
+  network-check:
+    name: Network Check
+    needs: system-info
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show IP
+        run: hostname -I
+
+      - name: Check Internet
+        run: curl -I https://github.com
